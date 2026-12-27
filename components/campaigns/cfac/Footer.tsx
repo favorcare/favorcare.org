@@ -18,9 +18,14 @@ const SOCIALS: { label: string; href: string; icon: BrandName }[] = [
  * CFAC campaign footer, cloned from cfac-landing-page: a photo-backed band
  * (70% black wash; from `xl` the right half turns solid gold) carrying the
  * white co-brand lockup, social row, site links and DONATE NOW; then a dark
- * legal row — Privacy Policy, © line, PCNC/DSWD badges.
+ * legal row — Privacy Policy, © line, PCNC/DSWD badges. DONATE NOW jumps to
+ * the on-page form; a page without that form passes `donateHref`.
  */
-export function CfacFooter() {
+export function CfacFooter({
+  donateHref = CFAC.footer.donate.href,
+}: {
+  donateHref?: string;
+}) {
   const year = new Date().getFullYear();
   return (
     <footer className="relative bg-primary text-white">
@@ -79,7 +84,7 @@ export function CfacFooter() {
               <CfacButton
                 variant="dark"
                 size="cta"
-                href={CFAC.footer.donate.href}
+                href={donateHref}
                 track={CFAC_EVENTS.donate}
                 trackProps={cfacDonateProps("footer")}
                 className="w-full rounded-xl xl:w-auto"

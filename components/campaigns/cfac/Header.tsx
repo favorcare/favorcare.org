@@ -6,13 +6,18 @@ import { CFAC, CFAC_EVENTS, cfacDonateProps } from "./content.ts";
 /**
  * CFAC campaign header, cloned from cfac-landing-page's navbar: a sticky
  * gold bar (56/64/80px), the Favor Care × CFAC lockup linking to the
- * campaign home, the five site links from `xl`, the dark DONATE pill (jumps
- * to the on-page form) and a burger below `xl` (`CfacMobileNav`).
+ * campaign home, the five site links from `xl`, the dark DONATE pill and a
+ * burger below `xl` (`CfacMobileNav`). DONATE jumps to the on-page form; a
+ * page without that form passes `donateHref`.
  *
  * Accessibility over fidelity: the sample's links hover to white on gold
  * (≈1.8:1); here they underline instead.
  */
-export function CfacHeader() {
+export function CfacHeader({
+  donateHref = CFAC.donate.href,
+}: {
+  donateHref?: string;
+}) {
   return (
     <header className="sticky top-0 z-50 border-b border-primary/10 bg-yellow">
       <div className="relative px-4 sm:px-6 xl:mx-[70px]">
@@ -41,7 +46,7 @@ export function CfacHeader() {
             <CfacButton
               variant="dark"
               size="pill"
-              href={CFAC.donate.href}
+              href={donateHref}
               track={CFAC_EVENTS.donate}
               trackProps={cfacDonateProps("header")}
             >

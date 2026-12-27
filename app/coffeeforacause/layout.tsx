@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import "./theme.css";
-import { CfacHeader } from "../../components/campaigns/cfac/Header.tsx";
-import { CfacFooter } from "../../components/campaigns/cfac/Footer.tsx";
 
 // Coffee for a Cause campaign layout. Wraps every route under
 // /coffeeforacause in the `.cfac` theme scope (./theme.css — the campaign's
-// token remaps, see DESIGN.md "Sub-brand themes") plus the campaign chrome
-// from components/campaigns/cfac/. Any future CFAC page inherits both.
+// token remaps, see DESIGN.md "Sub-brand themes"). Each page renders its own
+// CfacHeader and CfacFooter, because a layout cannot tell which page it wraps
+// and only the landing page has the form their DONATE links jump to.
 export default function CfacLayout({ children }: { children: ReactNode }) {
   return (
     <div className="cfac flex min-h-screen flex-col bg-surface text-on-surface">
@@ -16,11 +15,7 @@ export default function CfacLayout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <CfacHeader />
-      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
-        {children}
-      </main>
-      <CfacFooter />
+      {children}
     </div>
   );
 }

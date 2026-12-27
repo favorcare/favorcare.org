@@ -327,7 +327,8 @@ Cloudflare Workers cutover — is planned phase-by-phase in
 - **Contact and newsletter delivery need keys** — until the Resend and Mailchimp
   settings are on the Worker, both forms show the office address instead (see
   [DEPLOYMENT.md](DEPLOYMENT.md#secrets)).
-- Utility/footer links for Careers, Press, Privacy, Terms, Accessibility, and
-  Donation Policy are `"#"` placeholders in `components/navigation.ts`.
+- Careers, Press / Media Kit, Terms & Conditions, Accessibility Statement, and
+  Donation Policy pages are in the IA but not written yet, so nothing links to
+  them. Add each to `components/navigation.ts` with its route.
 - ~~A `privacy-policy` route still needs to be built~~ shipped in PR #32
   (`app/(site)/privacy-policy/page.tsx`).

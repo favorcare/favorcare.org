@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CfacHeader } from "../../components/campaigns/cfac/Header.tsx";
+import { CfacFooter } from "../../components/campaigns/cfac/Footer.tsx";
 import { CfacHero } from "../../components/campaigns/cfac/Hero.tsx";
 import { CfacIntro } from "../../components/campaigns/cfac/Intro.tsx";
 import { CfacStories } from "../../components/campaigns/cfac/Stories.tsx";
@@ -24,14 +26,18 @@ export const metadata: Metadata = pageMetadata({
 export default function CfaCausePage() {
   return (
     <>
-      <CfacHero />
-      <CfacIntro />
-      <CfacStories />
-      <CfacHowItWorks />
-      <CfacGive />
-      <CfacPillars />
-      <CfacArticles />
-      <CfacContact />
+      <CfacHeader />
+      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
+        <CfacHero />
+        <CfacIntro />
+        <CfacStories />
+        <CfacHowItWorks />
+        <CfacGive />
+        <CfacPillars />
+        <CfacArticles />
+        <CfacContact />
+      </main>
+      <CfacFooter />
     </>
   );
 }
