@@ -696,7 +696,7 @@ export const CREDENTIALS = {
 // 7730-volunteer-disclaimer, 7737-volunteer-guidelines; 7660 is /givenow's
 // tax-deductible form popup — Phase 4, mailto substitute). Copy is
 // verbatim from the source, including its quirks, except the accreditation
-// title and body (see CREDENTIALS).
+// title and body.
 //
 // Accreditation (7281) auto-opens 3s after page load, once per browser
 // session, on every WP page — mounted site-wide in routes/_app.tsx.

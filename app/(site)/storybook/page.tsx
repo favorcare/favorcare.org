@@ -743,11 +743,14 @@ export default function StorybookPage() {
             </Specimen>
             <Specimen label="AccreditedTooltip — hover the pill (desktop lg+ only; wraps the Header DONATE)">
               <div className="pb-28">
-                <AccreditedTooltip>
-                  <Button variant="black" size="header" href="/givenow">
-                    DONATE
-                  </Button>
-                </AccreditedTooltip>
+                {/* Room for the card, which is wider than the pill. */}
+                <div className="pl-6">
+                  <AccreditedTooltip>
+                    <Button variant="black" size="header" href="/givenow">
+                      DONATE
+                    </Button>
+                  </AccreditedTooltip>
+                </div>
               </div>
             </Specimen>
             <Specimen label="AccreditationPopup — WP 7281 layout on the Popup accreditation variant, auto-open once per session (fires 1.5s after load here; site-wide in the (site) layout at 3s)">
