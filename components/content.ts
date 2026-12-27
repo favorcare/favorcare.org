@@ -566,7 +566,7 @@ export const GIVENOW = {
       cta: {
         label: "Open Portal",
         labelMobile: "Credit / Debit",
-        href: "https://paymongo.page/l/favorcaregive",
+        href: "https://pm.link/s/favorcaregive",
       },
     },
     taxDeductible: {
