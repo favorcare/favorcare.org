@@ -18,7 +18,7 @@ const SOCIALS: { label: string; href: string; icon: BrandName }[] = [
  * CFAC campaign footer, cloned from cfac-landing-page: a photo-backed band
  * (70% black wash; from `xl` the right half turns solid gold) carrying the
  * white co-brand lockup, social row, site links and DONATE NOW; then a dark
- * legal row — Privacy Policy, © line, PCNC/DSWD accreditation badges.
+ * legal row — Privacy Policy, © line, PCNC/DSWD badges.
  */
 export function CfacFooter() {
   const year = new Date().getFullYear();
@@ -112,7 +112,7 @@ export function CfacFooter() {
             . All rights reserved.
           </p>
           <div className="flex flex-col items-center gap-2">
-            <span className="text-xs">{CFAC.footer.accredited}</span>
+            <span className="text-xs">{CFAC.footer.credentials}</span>
             <div className="flex items-center gap-3">
               {CFAC.footer.badges.map((b) => (
                 <img

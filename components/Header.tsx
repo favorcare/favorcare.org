@@ -6,8 +6,8 @@ import MobileNav from "../islands/MobileNav.tsx";
 
 // Yellow header bar (WP template `new-header`, post 1243): full-color logo
 // left, white capitalized nav center, black DONATE pill right (desktop
-// hover shows the WP "Accredited by:" card). Static — WP
-// does not pin the header. Small screens use the burger (MobileNav island).
+// hover shows the WP credentials card). Static — WP does not pin the header.
+// Small screens use the burger (MobileNav island).
 export function Header() {
   return (
     <header className="relative bg-yellow py-2.5 lg:py-[10px]">

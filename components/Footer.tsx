@@ -1,11 +1,11 @@
 import { asset } from "../utils/assets.ts";
 import { AccreditationPopup } from "./AccreditationPopup.tsx";
-import { SOCIAL_LINKS } from "./content.ts";
+import { CREDENTIALS, SOCIAL_LINKS } from "./content.ts";
 import { BrandIcon, MailIcon } from "./icons.tsx";
 
 // Footer cloned from the WP `main-footer` template (post 45): black,
 // single centered column — white logo, social icons, blurb, address,
-// accreditation logos, copyright.
+// PCNC + DSWD logos, copyright.
 export function Footer() {
   return (
     <footer className="bg-black pb-[25px] pt-[25px] text-white">
@@ -50,18 +50,18 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-3">
           <AccreditationPopup
-            trigger="Accredited by:"
+            trigger={CREDENTIALS.caption}
             triggerClass="text-xs font-semibold tracking-wider text-white/80 underline hover:text-yellow"
           />
           <div className="flex items-center gap-6">
             <img
               src={asset("/images/orgs/pcnc-wp.png")}
-              alt="Philippine Council for NGO Certification"
+              alt={CREDENTIALS.pcncAlt}
               className="h-12 w-auto"
             />
             <img
               src={asset("/images/orgs/dswd-wp.png")}
-              alt="Department of Social Welfare and Development"
+              alt={CREDENTIALS.dswdAlt}
               className="h-14 w-auto"
             />
           </div>
