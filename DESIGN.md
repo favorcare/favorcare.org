@@ -90,6 +90,7 @@ spacing:
   container-max: 1140px
   gutters-mobile: 20px (360)
   gutters-768: 10px subpages / 40px homepage
+  gutters-1024: 20px (not a WP measurement — see Layout)
   gutters-1280: 0
 elevation:
   sm: 0 1px 2px rgba(0, 0, 0, 0.06)
@@ -154,8 +155,10 @@ label is 12/14px bold uppercase with wide tracking.
 
 Content frame **1140px**; the header bar uses 1200px. Gutters: 20px at 360; at
 768 the subpages keep Elementor's 10px while the homepage measures 40px
-(`Container pad="page"` vs `pad="home"`); none at 1280. Breakpoints 768/1025 —
-Tailwind's 768/1024 is accepted (1px difference).
+(`Container pad="page"` vs `pad="home"`); none at 1280. Between 1024 and 1280
+the site departs from WP and keeps 20px outside the frame, because a 1140px
+frame alone leaves text touching the window's edge until 1140px. Breakpoints
+768/1025 — Tailwind's 768/1024 is accepted (1px difference).
 
 ## Elevation & Depth
 

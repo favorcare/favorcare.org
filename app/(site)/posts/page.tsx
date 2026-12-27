@@ -60,10 +60,11 @@ export default async function PostsPage({
         <section className={cx(gutter(), "pt-[70px] lg:pt-[46px]")}>
           <div className={frame()}>
             {/* Tag filters: plain text tabs (no pills) — active near-black,
-                inactive gray; stacked and centered below md. */}
+                inactive gray; stacked and centered below md. From lg a
+                name that does not fit moves to a second row whole. */}
             <nav
               aria-label="Filter by tag"
-              className="flex flex-col items-center gap-1 text-center md:flex-row md:items-start md:gap-5 md:text-left"
+              className="flex flex-col items-center gap-1 text-center md:flex-row md:items-start md:gap-5 md:text-left lg:flex-wrap lg:gap-y-1"
             >
               {data.tags.map((t) => (
                 <a
