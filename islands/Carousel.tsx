@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "../components/icons.tsx";
+import { CarouselArrow } from "../components/CarouselArrow.tsx";
 
 export interface CarouselSlide {
   src: string;
@@ -16,18 +16,13 @@ export interface CarouselProps {
   label: string;
 }
 
-const ARROW =
-  "absolute top-[38%] flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary transition-opacity hover:opacity-90";
-
 // Media carousel cloned from the WP Elementor `media-carousel` widget
 // (homepage "What We Do"): horizontally scrolling photo cards with a black
 // caption overlay (hover-revealed — WP keeps it at opacity 0), chevron
 // arrows and pagination dots. CSS scroll-snap provides the swipe/trackpad
 // behavior; the island JS only drives the arrows and dots.
 //
-// WP's arrows are bare white chevrons. Here they sit on a primary disc:
-// bare, they vanish on the white page from `xl` and on light photos below.
-// Below `lg` the discs hang into the page gutter so they clear the hover
+// Below `lg` the arrows hang into the page gutter so they clear the hover
 // captions of the photos in full view.
 //
 // WP's desktop arrows hang 57px outside the 1140px frame, which takes a
@@ -102,22 +97,16 @@ export default function Carousel({ slides, label }: CarouselProps) {
           ))}
         </div>
 
-        <button
-          type="button"
-          aria-label="Previous slide"
+        <CarouselArrow
+          direction="previous"
           onClick={() => go(-1)}
-          className={`${ARROW} -left-4 md:-left-7 lg:left-2.5 xl:-left-[57px]`}
-        >
-          <ChevronLeftIcon size={30} />
-        </button>
-        <button
-          type="button"
-          aria-label="Next slide"
+          className="absolute top-[38%] -left-4 md:-left-7 lg:left-2.5 xl:-left-[57px]"
+        />
+        <CarouselArrow
+          direction="next"
           onClick={() => go(1)}
-          className={`${ARROW} -right-4 md:-right-7 lg:right-2.5 xl:-right-[57px]`}
-        >
-          <ChevronRightIcon size={30} />
-        </button>
+          className="absolute top-[38%] -right-4 md:-right-7 lg:right-2.5 xl:-right-[57px]"
+        />
       </div>
 
       <div className="flex justify-center gap-2">

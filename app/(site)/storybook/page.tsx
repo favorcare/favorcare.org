@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 // Primitives
 import { cx } from "../../../components/cx.ts";
 import { Button } from "../../../components/Button.tsx";
+import { CarouselArrow } from "../../../components/CarouselArrow.tsx";
 import { Eyebrow } from "../../../components/Eyebrow.tsx";
 import { SectionHeading } from "../../../components/layout/SectionHeading.tsx";
 import { Container, frame } from "../../../components/layout/Container.tsx";
@@ -484,7 +485,11 @@ export default function StorybookPage() {
             </Specimen>
           </Group>
 
-          <Group id="actions" title="Actions" intro="components/Button.tsx">
+          <Group
+            id="actions"
+            title="Actions"
+            intro="components/Button.tsx and components/CarouselArrow.tsx"
+          >
             <Specimen label="Button — variant × size (shape pill)">
               <div className="flex flex-wrap items-center gap-4">
                 {BUTTON_MATRIX.map((v) => (
@@ -560,6 +565,12 @@ export default function StorybookPage() {
                 >
                   lg · rounded-30
                 </Button>
+              </div>
+            </Specimen>
+            <Specimen label="CarouselArrow — previous / next (Carousel and Slideshow place them over their frames)">
+              <div className="flex gap-4">
+                <CarouselArrow direction="previous" />
+                <CarouselArrow direction="next" />
               </div>
             </Specimen>
           </Group>

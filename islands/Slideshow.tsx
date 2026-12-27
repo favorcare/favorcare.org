@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "../components/icons.tsx";
+import { CarouselArrow } from "../components/CarouselArrow.tsx";
 
 export interface SlideshowImage {
   src: string;
@@ -15,8 +15,8 @@ export interface SlideshowProps {
 }
 
 // One-slide-at-a-time photo slideshow cloned from the WP Elementor
-// `slides` widget (what-we-do program rows): a full-width photo with white
-// chevrons inside the frame and dot pagination below. CSS scroll-snap
+// `slides` widget (what-we-do program rows): a full-width photo with
+// arrows and pagination dots inside the frame. CSS scroll-snap
 // provides the swipe/trackpad behavior; the island JS only drives the
 // arrows and dots. Photos are decorative backgrounds (WP ships no alt),
 // so the alt text lives on the region label.
@@ -79,22 +79,16 @@ export default function Slideshow({ images, label }: SlideshowProps) {
           ))}
         </div>
 
-        <button
-          type="button"
-          aria-label="Previous slide"
+        <CarouselArrow
+          direction="previous"
           onClick={() => goTo(active - 1)}
-          className="absolute left-2.5 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center text-white"
-        >
-          <ChevronLeftIcon size={30} />
-        </button>
-        <button
-          type="button"
-          aria-label="Next slide"
+          className="absolute left-2.5 top-1/2 -translate-y-1/2"
+        />
+        <CarouselArrow
+          direction="next"
           onClick={() => goTo(active + 1)}
-          className="absolute right-2.5 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center text-white"
-        >
-          <ChevronRightIcon size={30} />
-        </button>
+          className="absolute right-2.5 top-1/2 -translate-y-1/2"
+        />
       </div>
     </div>
   );
