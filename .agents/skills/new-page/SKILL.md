@@ -48,8 +48,9 @@ export default function SlugPage() {
 - Compose from the catalog first (`COMPONENTS.md`). If UI is missing, follow the
   `new-component` flow — component + `/storybook` specimen + catalog entry in
   the same change.
-- Nav and footer links go through `components/navigation.ts`. Unbuilt
-  destinations stay `"#"` placeholders — never invented URLs.
+- Nav and footer links go through `components/navigation.ts`. Leave an unbuilt
+  destination out until its route exists — no `"#"` placeholders, no invented
+  URLs.
 
 ## 3. Verify
 

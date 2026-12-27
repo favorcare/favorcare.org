@@ -16,15 +16,11 @@ export const NAV: NavLink[] = [
   { label: "News & Updates", href: "/posts" },
 ];
 
-// Utility / footer pages from the sitemap — remaining routes are placeholders.
+// Utility / footer pages from the sitemap. A page joins this list once its route
+// exists: an entry without one would render as a link that goes nowhere.
 export const UTILITY_LINKS: NavLink[] = [
   { label: "Contact Us", href: "/contact" },
   { label: "Newsletter", href: "/contact#newsletter" },
   { label: "FAQ", href: "/contact" },
-  { label: "Careers", href: "#" },
-  { label: "Press / Media Kit", href: "#" },
   { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "#" },
-  { label: "Accessibility Statement", href: "#" },
-  { label: "Donation Policy", href: "#" },
 ];
