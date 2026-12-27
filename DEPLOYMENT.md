@@ -78,8 +78,12 @@ For local images instead of the CDN, build with `.env.production` moved aside
 Public identifiers are committed (see above). Real secrets (`RESEND_*`,
 `MAILCHIMP_*`, the Turnstile secret, later `PAYMONGO_*`) go on the Worker as
 **secrets** (Cloudflare dashboard or `cf`), never in git. Add each one as a
-secret, not a plain variable, so a deploy keeps it. For local testing put them
-in `.dev.vars` (git-ignored).
+secret, not a plain variable, so a deploy keeps it.
+
+To try them locally, put the values in `.dev.vars` (git-ignored) **and** declare
+each name in `cloudflare.config.ts` for that run, for example
+`RESEND_API_KEY: bindings.secret()` under `env`: the local Worker only receives
+declared secrets. Do not commit the declarations, which make a secret required.
 
 | Name                             | What it does                                                                                  | Without it                                   |
 | -------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------- |
