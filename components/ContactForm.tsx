@@ -1,20 +1,21 @@
-import MailtoForm from "../islands/MailtoForm.tsx";
+import DeliveryForm from "../islands/DeliveryForm.tsx";
 import { Button } from "./Button.tsx";
 import { FormField } from "./FormField.tsx";
 import { InputField } from "./InputField.tsx";
 import { TextareaField } from "./TextareaField.tsx";
-import { CONTACT } from "./content.ts";
 
 export interface ContactFormProps {
   /** `home` is the yellow-card form; `contact` is the contact page's. */
   page?: "home" | "contact";
   /** Home variant only: adds the newsletter opt-in checkbox. */
   newsletter?: boolean;
+  /** Storybook specimen: submitting does nothing. */
+  demo?: boolean;
 }
 
 /**
- * The contact form, cloned from the WP form, on `MailtoForm` (submit
- * composes an email to Favor Care's inbox carrying the typed fields).
+ * The contact form, cloned from the WP form, on `DeliveryForm` (the
+ * server emails the typed fields to Favor Care's inbox).
  *  - `home`: two columns from sm, "LEAVE US A MESSAGE!" label, outlined
  *    SEND pill (the home page's yellow-card form); `newsletter` adds the
  *    opt-in checkbox.
@@ -27,22 +28,19 @@ export interface ContactFormProps {
 export function ContactForm({
   page = "home",
   newsletter = false,
+  demo,
 }: ContactFormProps) {
-  const mail = {
-    recipient: CONTACT.form.recipient,
-    subject: {
-      prefix: CONTACT.form.subjectPrefix,
-      nameFields: ["first-name", "last-name"],
-    },
-    labels: CONTACT.form.labels,
-    noteField: "message",
+  const delivery = {
+    kind: "contact" as const,
+    trackEvent: "contact_submit",
+    siteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    demo,
   };
 
   if (page === "contact") {
     return (
-      <MailtoForm
-        {...mail}
-        trackEvent="contact_submit"
+      <DeliveryForm
+        {...delivery}
         className="mx-auto flex w-full max-w-[684px] flex-col gap-[18px]"
       >
         <FormField label="FIRST NAME" labelMobile="FIRST NAME*">
@@ -97,16 +95,12 @@ export function ContactForm({
             SEND
           </Button>
         </div>
-      </MailtoForm>
+      </DeliveryForm>
     );
   }
 
   return (
-    <MailtoForm
-      {...mail}
-      trackEvent="contact_submit"
-      className="grid gap-4 sm:grid-cols-2"
-    >
+    <DeliveryForm {...delivery} className="grid gap-4 sm:grid-cols-2">
       <FormField label="FIRST NAME">
         <InputField
           name="first-name"
@@ -176,7 +170,7 @@ export function ContactForm({
           SEND
         </Button>
       </div>
-    </MailtoForm>
+    </DeliveryForm>
   );
 }
 

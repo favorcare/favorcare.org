@@ -9,11 +9,14 @@ import { WHAT_WE_DO } from "../../../components/content.ts";
 import { HeroLead, PageTitle } from "../../../components/PageTitle.tsx";
 import { cx } from "../../../components/cx.ts";
 import { frame, gutter } from "../../../components/layout/Container.tsx";
+import { pageMetadata } from "../../../components/seo.ts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What we do — Favor Care",
   description: WHAT_WE_DO.hero.subtitle,
-};
+  path: "/what-we-do",
+  image: WHAT_WE_DO.hero.image,
+});
 
 // What-we-do page cloned from the WP page (post 1835, staging = canonical).
 // Copy is verbatim; geometry follows the measured WP layout at 360/768/1280

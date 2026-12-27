@@ -281,19 +281,22 @@ templates is Phase 5 work.)_
 
 ## Phase 7 — Forms, SEO, infra glue
 
-- [ ] Contact form: Fresh POST + honeypot + Turnstile + Resend; add SPF/DKIM
-      (`send.favorcare.org`) **while MX may live on the WP box** — verify
-      deliverability pre-cutover; confirm other vhosts/email on that box.
-- [ ] Newsletter: Mailchimp API server route reusing existing MC4WP audience.
-- [ ] GA4 tags in `_app.tsx`; per-page meta from Yoast export; sitemap.xml +
-      robots.txt routes (canonical new URLs only;
-      `sitemap_index.xml`→`/sitemap.xml`); Search Console re-verify via DNS TXT.
-- [ ] Redirect classes: `/about`→`/who-we-are`;
-      `/give/<fund>`→`/givenow?fund=<fund>`;
-      shop/cart/checkout/tickets/my-account→`/givenow`;
-      tags/categories→`/news-updates` (301); author/product archives +
-      `?add-to-cart=` → 410; trailing-slash normalization; `/posts/*` unchanged;
-      fix the dead `/pampanga-2024` inbound link.
+- [x] Contact form: Server Action + hidden bot field + optional Turnstile +
+      Resend (`components/delivery.ts`). Still to do (people): put the keys on
+      the Worker (DEPLOYMENT.md "Secrets"); add SPF/DKIM (`send.favorcare.org`)
+      **while MX may live on the WP box** — verify deliverability pre-cutover;
+      confirm other vhosts/email on that box.
+- [x] Newsletter: Mailchimp API from a Server Action, reusing the MC4WP audience
+      (double opt-in). Needs its keys on the Worker.
+- [x] Per-page meta, `sitemap.xml`, `robots.txt`. Still to do (people): submit
+      the sitemap in Search Console and re-verify via DNS TXT. Per-page meta
+      from the Yoast export is not done; pages keep their current descriptions.
+- [x] Redirect classes (`utils/redirects.ts`, served by `proxy.ts`):
+      `/about`→`/who-we-are`; `/give/<fund>`→`/givenow?fund=<fund>`;
+      shop/cart/checkout/tickets/my-account and `?add-to-cart=`→`/givenow`; live
+      post slugs; tags/categories→`/posts`; author/product archives → 410;
+      trailing-slash and case normalization; `sitemap_index.xml`→`/sitemap.xml`.
+      Open: `/pampanga-2024`, `/bne`, `/events`.
 
 **Gate:** crawl of old URL set returns only 301/410 as mapped; no mailto forms.
 

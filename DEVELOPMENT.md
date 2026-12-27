@@ -45,14 +45,18 @@ on Cloudflare Workers.
   `app/coffeeforacause/` (the campaign sub-brand) sits outside that group with
   its own layout. `app/(site)/page.tsx` is the home page.
 - **Metadata** — each page exports `metadata` (or `generateMetadata`) instead of
-  a `<Head>` block. Redirects live in `next.config.ts`; unknown URLs render
-  `app/not-found.tsx`.
+  a `<Head>` block, built with `pageMetadata()` (`components/seo.ts`) so it
+  carries the canonical link and share tags. `app/sitemap.ts` and
+  `app/robots.ts` serve `/sitemap.xml` and `/robots.txt`; add a new page to the
+  sitemap's list. Old WordPress addresses redirect in `proxy.ts` (map in
+  `utils/redirects.ts`), the other redirects live in `next.config.ts`; unknown
+  URLs render `app/not-found.tsx`.
 - **Server Components by default** — everything renders on the server with zero
   client JS. A file that starts with `"use client"` is hydrated: all of those
   live in `islands/`.
-- **Server Actions** — forms that need a backend step (`/signup`) use a
-  `"use server"` action behind a client island (`useActionState`), and degrade
-  to a plain POST without JS.
+- **Server Actions** — forms that need a backend step (`/signup`, contact,
+  newsletter) use a `"use server"` action behind a client island
+  (`useActionState`), and degrade to a plain POST without JS.
 - **Env** — public config is build-time `NEXT_PUBLIC_*` (see Analytics below).
 
 ## Styling (Tailwind v4)
@@ -184,18 +188,18 @@ by them; Mixpanel shows event properties out of the box.
 
 ### Events
 
-| Event                 | Fires when                                                            | Source                  |
-| --------------------- | --------------------------------------------------------------------- | ----------------------- |
-| page_view             | every page (automatic in all three vendors)                           | snippets                |
-| `donate_click`        | header DONATE pill (`location: "header"`)                             | `Button track` prop     |
-| `cta_band_click`      | black closing-band CTA (`CtaBand`)                                    | `Button track` prop     |
-| `give_hero_click`     | give-now hero GIVE NOW                                                | `Button track` prop     |
-| `give_online_click`   | give-now portal buttons (`region`: ph / us / au)                      | `Button track` prop     |
-| `contact_submit`      | ContactForm submits (home card + contact page)                        | `MailtoForm trackEvent` |
-| `newsletter_submit`   | NewsletterForm submits                                                | `MailtoForm trackEvent` |
-| `tax_proof_submit`    | TaxDeductibleForm submits                                             | `MailtoForm trackEvent` |
-| `volunteer_submit`    | /signup submit click (best effort — the form POSTs to the server)     | `Button track` prop     |
-| `cfac_donate_success` | /coffeeforacause/thanks mount (post-donation landing; `fund: "cfac"`) | `TrackView` island      |
+| Event                 | Fires when                                                            | Source                    |
+| --------------------- | --------------------------------------------------------------------- | ------------------------- |
+| page_view             | every page (automatic in all three vendors)                           | snippets                  |
+| `donate_click`        | header DONATE pill (`location: "header"`)                             | `Button track` prop       |
+| `cta_band_click`      | black closing-band CTA (`CtaBand`)                                    | `Button track` prop       |
+| `give_hero_click`     | give-now hero GIVE NOW                                                | `Button track` prop       |
+| `give_online_click`   | give-now portal buttons (`region`: ph / us / au)                      | `Button track` prop       |
+| `contact_submit`      | ContactForm submits (home card + contact page)                        | `DeliveryForm trackEvent` |
+| `newsletter_submit`   | NewsletterForm submits                                                | `DeliveryForm trackEvent` |
+| `tax_proof_submit`    | TaxDeductibleForm submits                                             | `MailtoForm trackEvent`   |
+| `volunteer_submit`    | /signup submit click (best effort — the form POSTs to the server)     | `Button track` prop       |
+| `cfac_donate_success` | /coffeeforacause/thanks mount (post-donation landing; `fund: "cfac"`) | `TrackView` island        |
 
 To instrument anything else: `<Button track="name">`, any element with
 `data-track="name"` (plus optional `data-track-props` JSON), or
@@ -318,9 +322,9 @@ Cloudflare Workers cutover — is planned phase-by-phase in
 
 **Known gaps that gate production cutover** (see the migration plan):
 
-- **Contact form is mailto-only** (`islands/ContactForm.tsx`) and the newsletter
-  section defaults to a `mailto:` action — no server handlers exist yet. A real
-  form backend is required before DNS cutover.
+- **Contact and newsletter delivery need keys** — until the Resend and Mailchimp
+  settings are on the Worker, both forms show the office address instead (see
+  [DEPLOYMENT.md](DEPLOYMENT.md#secrets)).
 - Utility/footer links for Careers, Press, Privacy, Terms, Accessibility, and
   Donation Policy are `"#"` placeholders in `components/navigation.ts`.
 - ~~A `privacy-policy` route still needs to be built~~ shipped in PR #32

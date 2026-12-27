@@ -9,6 +9,7 @@ import { Button } from "../../../components/Button.tsx";
 import Popup from "../../../islands/Popup.tsx";
 import SignupForm from "../../../islands/SignupForm.tsx";
 import { POPUPS, SIGNUP } from "../../../components/content.ts";
+import { pageMetadata } from "../../../components/seo.ts";
 
 // Volunteer signup — the on-site "Favor Care: Sign Up to Serve" form,
 // replacing the Google Form handoff. The page renders the volunteer-
@@ -16,10 +17,12 @@ import { POPUPS, SIGNUP } from "../../../components/content.ts";
 // (./actions.ts) validates and forwards to the volunteers' Google Form.
 // If the Google form is ever rebuilt, re-scrape the entry ids into SIGNUP.
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Sign up to volunteer — Favor Care",
   description: SIGNUP.hero.subtitle,
-};
+  path: "/signup",
+  image: SIGNUP.hero.image,
+});
 
 export default async function SignupPage({
   searchParams,

@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  // proxy.ts strips trailing slashes itself, so an old WordPress address
+  // (they all end in "/") reaches its new page in one redirect.
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       // The canonical WP archive lives at /posts (staging's /news-updates

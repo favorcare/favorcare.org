@@ -13,10 +13,13 @@ import { MapEmbed } from "../../components/MapEmbed.tsx";
 import Carousel from "../../islands/Carousel.tsx";
 import { ContactForm } from "../../components/ContactForm.tsx";
 import { CAROUSEL, HOME } from "../../components/content.ts";
+import { pageMetadata, SITE_DESCRIPTION } from "../../components/seo.ts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Favor Care — Giving hope for a better future to those in need",
-};
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 // Homepage cloned from the WP `favor-care-homepage` page (post 6002,
 // staging = canonical). Copy verbatim; geometry (type sizes, two-column

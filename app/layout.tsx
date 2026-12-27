@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "../components/Analytics.tsx";
+import { SITE_DESCRIPTION, SITE_URL } from "../components/seo.ts";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Favor Care",
-  description:
-    "Favor Care is a faith-driven Philippine nonprofit bringing education, health, and hope to families in need. Giving hope for a better future to those in need.",
+  metadataBase: new URL(SITE_URL),
+  description: SITE_DESCRIPTION,
   icons: { icon: { url: "/favicon.png", type: "image/png" } },
 };
 

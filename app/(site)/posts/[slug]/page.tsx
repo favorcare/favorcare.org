@@ -8,6 +8,7 @@ import { Gallery } from "../../../../components/Gallery.tsx";
 import { gutter } from "../../../../components/layout/Container.tsx";
 import type { ArticleBlock, Post } from "../../../../components/posts.ts";
 import { getPost, listPosts } from "../../../../components/posts.ts";
+import { pageMetadata } from "../../../../components/seo.ts";
 
 type Params = Promise<{ slug: string }>;
 
@@ -22,16 +23,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: `${post.title} — Favor Care`,
     description: post.description,
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.description,
-      images: [post.hero],
-    },
-  };
+    path: `/posts/${post.slug}`,
+    image: post.hero,
+    type: "article",
+  });
 }
 
 // Single post — cloned from the WP articles (staging = canonical): photo
