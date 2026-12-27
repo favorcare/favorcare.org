@@ -56,10 +56,11 @@ When a token changes, update **DESIGN.md** first, then mirror it in
 - **Feature branches only — never land on main yourself.** Every change is made
   on a branch other than `main` (`feat/…`, `fix/…`, `docs/…`, …): create the
   branch first, then stage and commit the work there. Never stage, commit, or
-  push anything directly on `main`, and never merge a PR — not even small docs
-  changes, and not because a plan said "commit"; plan approval covers the
-  change's content, not the merge. `main` deploys, so the only way work reaches
-  it is a branch pushed and opened as a PR for the user to review and merge.
+  push anything directly on `main`. `main` deploys, so the only way work reaches
+  it is a branch pushed and opened as a PR. GitHub requires the `check` status
+  before a merge. Never merge a PR yourself, not even small docs changes, unless
+  the project owner's Infinitary setting merges it once that check passes;
+  everyone else leaves the merge to a maintainer.
 - **Never SSH into the WordPress box (or any server the user operates).** The
   human runs every server-side command themselves; provide annotated,
   copy-pasteable command blocks with per-command explanations and a never-run
