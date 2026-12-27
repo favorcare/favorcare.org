@@ -576,6 +576,9 @@ export const GIVENOW = {
     body: "If you’re giving from the United States, you can send your donation through\u00a0Favor Foundation USA Inc.,",
     body2:
       "our registered 501(c)(3) nonprofit organization. All contributions made through Favor Foundation USA Inc. are tax-deductible to the extent permitted by law.",
+    // Both US bank blocks below are copied from the live WordPress giving page
+    // (favorcare.org/givenow) and await finance's confirmation, expected in the
+    // second week of January 2027. Change a number only on finance's word.
     bankTransfer: {
       title: "Bank Transfer",
       bank: "JP Morgan Chase Bank",
