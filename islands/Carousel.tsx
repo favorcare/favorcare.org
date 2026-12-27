@@ -22,6 +22,10 @@ export interface CarouselProps {
 // arrows and pagination dots. CSS scroll-snap provides the swipe/trackpad
 // behavior; the island JS only drives the arrows and dots.
 //
+// WP's desktop arrows hang 57px outside the 1140px frame, which takes a
+// 1254px window. Between `lg` and `xl` they sit over the photos instead:
+// hung outside, they widen the page and it scrolls sideways.
+//
 // The photo is a decorative background, so alt text lives on the caption
 // link rather than an <img>.
 export default function Carousel({ slides, label }: CarouselProps) {
@@ -94,7 +98,7 @@ export default function Carousel({ slides, label }: CarouselProps) {
           type="button"
           aria-label="Previous slide"
           onClick={() => go(-1)}
-          className="absolute -left-2.5 top-[38%] flex h-12 w-12 items-center justify-center text-white md:-left-3 lg:-left-[57px]"
+          className="absolute -left-2.5 top-[38%] flex h-12 w-12 items-center justify-center text-white md:-left-3 lg:left-0 xl:-left-[57px]"
         >
           <ChevronLeftIcon size={30} />
         </button>
@@ -102,7 +106,7 @@ export default function Carousel({ slides, label }: CarouselProps) {
           type="button"
           aria-label="Next slide"
           onClick={() => go(1)}
-          className="absolute -right-2.5 top-[38%] flex h-12 w-12 items-center justify-center text-white md:-right-3 lg:-right-[57px]"
+          className="absolute -right-2.5 top-[38%] flex h-12 w-12 items-center justify-center text-white md:-right-3 lg:right-0 xl:-right-[57px]"
         >
           <ChevronRightIcon size={30} />
         </button>
