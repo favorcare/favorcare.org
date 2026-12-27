@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 // gutters at 360, 10px at 768, none at 1280.
 //
 // WP hides at every breakpoint and they are not cloned: the Education
-// video + "Give the gift of Education" Legacy Offering block. On mobile,
-// WP hides the five non-Education summaries with visibility:hidden while
-// keeping their space (innerText drops them) — mirrored with `invisible`.
+// video + "Give the gift of Education" Legacy Offering block. WP hides the
+// five non-Education labels + summaries with visibility:hidden (keeping
+// their space); here they're removed outright so text and slides align.
 // WP's 10px hero subtitle on mobile is raised to 14px for legibility.
 export default function WhatWeDoPage() {
   return (
@@ -62,23 +62,29 @@ export default function WhatWeDoPage() {
                 <Slideshow images={p.slides} label={`${p.label} photos`} />
               </div>
               <div className={i % 2 === 0 ? "md:order-1" : "md:order-2"}>
-                {/* WP paints only Education's label + summary; the five
-                    other programs keep the boxes but hide them with
-                    visibility:hidden at every breakpoint (innerText drops
-                    them) — mirrored with `invisible`. */}
+                {/* WP paints only Education's label + summary. The five
+                    other programs drop them entirely (`hidden`, not WP's
+                    visibility:hidden) so their reserved space doesn't push
+                    the body below its slideshow. */}
                 <SectionHeading
                   title={p.label}
                   align="left"
-                  className={i > 0 ? "invisible" : ""}
+                  className={i > 0 ? "hidden" : ""}
                 />
                 <p
-                  className={`mt-1 text-left text-[18px] leading-relaxed text-primary md:mt-2 md:text-[20px] lg:text-[36px] lg:leading-[44px] ${
-                    i > 0 ? "invisible" : ""
-                  }`}
+                  className={cx(
+                    "mt-1 text-left text-[18px] leading-relaxed text-primary md:mt-2 md:text-[20px] lg:text-[36px] lg:leading-[44px]",
+                    i > 0 && "hidden",
+                  )}
                 >
                   {p.summary}
                 </p>
-                <p className="mt-4 text-left text-sm leading-relaxed text-primary md:text-[15px] md:leading-[26px] lg:text-lg">
+                <p
+                  className={cx(
+                    "text-left text-sm leading-relaxed text-primary md:text-[15px] md:leading-[26px] lg:text-lg",
+                    i === 0 && "mt-4",
+                  )}
+                >
                   {p.body}
                 </p>
               </div>
