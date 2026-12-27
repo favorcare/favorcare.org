@@ -74,8 +74,9 @@ export interface GalleryProps {
  *
  * `tiles` renders its own full-bleed section: a 2×2 grid of 3:2 photos with
  * `rounded-card` corners and 4/11/10px gaps at 360/768/1280, on a yellow strip
- * with 10px gutters below md and plain white from md up. `article` renders
- * only the grid (`gap-4`, natural aspect ratio) for the post body column.
+ * below md and plain white from md up. Gutters are 10px below lg, 20px from lg
+ * to xl and none above, as in `gutter()`. `article` renders only the grid
+ * (`gap-4`, natural aspect ratio) for the post body column.
  */
 export function Gallery({ images, variant, mobileOrder }: GalleryProps) {
   if (variant === "article") {
@@ -94,7 +95,7 @@ export function Gallery({ images, variant, mobileOrder }: GalleryProps) {
     );
   }
   return (
-    <section className="bg-yellow px-2.5 pb-[30px] md:bg-transparent lg:px-0">
+    <section className="bg-yellow px-2.5 pb-[30px] md:bg-transparent lg:px-5 xl:px-0">
       <div
         className={cx(
           frame(),

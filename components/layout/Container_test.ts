@@ -5,18 +5,16 @@ import { readFile, readdir } from "node:fs/promises";
 import { frame, gutter } from "./Container.tsx";
 
 test("gutter defaults to the page dialect", () => {
-  deepStrictEqual(gutter(), "px-5 md:px-2.5 lg:px-0");
+  deepStrictEqual(gutter(), "px-5 md:px-2.5 lg:px-5 xl:px-0");
   deepStrictEqual(gutter("page"), gutter());
-  deepStrictEqual(gutter("home"), "px-5 md:px-10 lg:px-0");
+  deepStrictEqual(gutter("home"), "px-5 md:px-10 lg:px-5 xl:px-0");
 });
 
 test("frame carries the 1140px measure, plus gutters only when asked", () => {
   deepStrictEqual(frame(), "mx-auto w-full max-w-[1140px]");
-  deepStrictEqual(frame("page"), `mx-auto w-full max-w-[1140px] ${gutter()}`);
-  deepStrictEqual(
-    frame("home"),
-    `mx-auto w-full max-w-[1140px] ${gutter("home")}`,
-  );
+  const padded = `${frame()} lg:max-w-[1180px] xl:max-w-[1140px]`;
+  deepStrictEqual(frame("page"), `${padded} ${gutter("page")}`);
+  deepStrictEqual(frame("home"), `${padded} ${gutter("home")}`);
 });
 
 test("frame has no trailing space — compose it with cx(), not `+`", () => {

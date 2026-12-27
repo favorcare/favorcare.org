@@ -77,6 +77,9 @@ export default function GetInvolvedPage() {
                     tone="white"
                     weight="semibold"
                     align="center"
+                    // "Carers Newsletter" nearly fills its half of a 1024px
+                    // window at 56px.
+                    className="lg:tracking-tight xl:tracking-normal"
                   />
                   <p className="max-w-[80%] text-center text-sm leading-relaxed text-white md:text-[15px] md:leading-[26px] lg:text-lg lg:leading-relaxed">
                     {card.body}

@@ -54,7 +54,7 @@ export default function Home() {
         {/* Care Updates: rounded yellow card with heading, copy, and the
             campaign video header image (image hidden below tablet, as on
             WP). One-off 10px mobile gutter — not the home frame dialect. */}
-        <section className="mx-auto w-full max-w-[1140px] px-2.5 py-16 md:px-10 md:py-20 lg:px-0 lg:pt-[30px] lg:pb-10">
+        <section className="mx-auto w-full max-w-[1140px] px-2.5 py-16 md:px-10 md:py-20 lg:max-w-[1180px] lg:px-5 lg:pt-[30px] lg:pb-10 xl:max-w-[1140px] xl:px-0">
           <div className="rounded-card bg-yellow px-5 py-5 md:px-[50px]">
             <SectionHeading
               title={
@@ -135,7 +135,7 @@ export default function Home() {
 
         {/* Stories of changed lives: heading, story copy, video. WP shows
             the intro line only in the tablet variant. */}
-        <section className="mx-auto w-full max-w-[1140px] px-2.5 py-16 pb-24 md:pb-28 lg:px-0 lg:pb-32">
+        <section className="mx-auto w-full max-w-[1140px] px-2.5 py-16 pb-24 md:pb-28 lg:max-w-[1180px] lg:px-5 lg:pb-32 xl:max-w-[1140px] xl:px-0">
           <SectionHeading
             title={HOME.stories.title}
             weight="semibold"
