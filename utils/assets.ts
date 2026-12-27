@@ -13,8 +13,10 @@ const ASSET_BASE = process.env.NEXT_PUBLIC_ASSET_BASE_URL ?? "";
 
 /**
  * Map a repo-relative asset path (leading slash, e.g. "/images/posts/x.jpg")
- * to its canonical URL: local `public/` in dev, the CDN base in production.
+ * to its canonical URL. Paths under `/images/` take the CDN base in production;
+ * everything else in `public/` (the root logos) is returned unchanged, because
+ * the bucket mirrors only `public/images/` and the Worker serves the rest.
  */
 export function asset(path: string): string {
-  return ASSET_BASE + path;
+  return path.startsWith("/images/") ? ASSET_BASE + path : path;
 }

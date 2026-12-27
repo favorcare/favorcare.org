@@ -153,7 +153,9 @@ live in [`components/content.ts`](components/content.ts) and
 - In markup, always reference images through `asset()` from
   [`utils/assets.ts`](utils/assets.ts) — it returns the local path in dev and
   prefixes `NEXT_PUBLIC_ASSET_BASE_URL` (the R2 custom domain) in production.
-  Root-level files (`/logo-*.svg`, favicon) are not part of this scheme.
+  Root-level files (`/logo-*.svg`, favicon) are not part of this scheme: the
+  bucket does not hold them, so `asset()` returns them unchanged and the Worker
+  serves them.
 
 ## Analytics & UTM tracking
 

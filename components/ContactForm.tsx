@@ -21,9 +21,9 @@ export interface ContactFormProps {
  *    opt-in checkbox.
  *  - `contact`: single-column 684px form with WP's exact labels and
  *    placeholders (FIRST NAME / LAST NAME / EMAIL / PHONE / MESSAGE) and a
- *    black SEND pill. WP's phone field carries the placeholder "Email" — a
- *    source quirk kept. Accessibility over fidelity: fields are the 48px
- *    `InputField` (WP measures 40px).
+ *    black SEND pill. WP's phone field carries the placeholder "Email"; the
+ *    hint here says "Phone" instead. Accessibility over fidelity: fields are
+ *    the 48px `InputField` (WP measures 40px).
  */
 export function ContactForm({
   page = "home",
@@ -75,7 +75,7 @@ export function ContactForm({
           <InputField
             type="tel"
             name="phone"
-            placeholder="Email"
+            placeholder="Phone"
             ariaLabel="Phone"
             className="w-full"
           />
