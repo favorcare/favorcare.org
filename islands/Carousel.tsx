@@ -16,11 +16,19 @@ export interface CarouselProps {
   label: string;
 }
 
+const ARROW =
+  "absolute top-[38%] flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary transition-opacity hover:opacity-90";
+
 // Media carousel cloned from the WP Elementor `media-carousel` widget
 // (homepage "What We Do"): horizontally scrolling photo cards with a black
-// caption overlay (hover-revealed — WP keeps it at opacity 0), white chevron
+// caption overlay (hover-revealed — WP keeps it at opacity 0), chevron
 // arrows and pagination dots. CSS scroll-snap provides the swipe/trackpad
 // behavior; the island JS only drives the arrows and dots.
+//
+// WP's arrows are bare white chevrons. Here they sit on a primary disc:
+// bare, they vanish on the white page from `xl` and on light photos below.
+// Below `lg` the discs hang into the page gutter so they clear the hover
+// captions of the photos in full view.
 //
 // WP's desktop arrows hang 57px outside the 1140px frame, which takes a
 // 1254px window. Between `lg` and `xl` they sit over the photos instead:
@@ -98,7 +106,7 @@ export default function Carousel({ slides, label }: CarouselProps) {
           type="button"
           aria-label="Previous slide"
           onClick={() => go(-1)}
-          className="absolute -left-2.5 top-[38%] flex h-12 w-12 items-center justify-center text-white md:-left-3 lg:left-0 xl:-left-[57px]"
+          className={`${ARROW} -left-4 md:-left-7 lg:left-2.5 xl:-left-[57px]`}
         >
           <ChevronLeftIcon size={30} />
         </button>
@@ -106,7 +114,7 @@ export default function Carousel({ slides, label }: CarouselProps) {
           type="button"
           aria-label="Next slide"
           onClick={() => go(1)}
-          className="absolute -right-2.5 top-[38%] flex h-12 w-12 items-center justify-center text-white md:-right-3 lg:right-0 xl:-right-[57px]"
+          className={`${ARROW} -right-4 md:-right-7 lg:right-2.5 xl:-right-[57px]`}
         >
           <ChevronRightIcon size={30} />
         </button>
