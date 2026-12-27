@@ -681,11 +681,22 @@ export type PopupBlock = {
   items?: string[];
 };
 
+/** Label and logo alt text for PCNC and DSWD. PCNC accredits Favor Care;
+ *  DSWD issues it a registration and a licence to operate, not an
+ *  accreditation, so no copy may say DSWD accredited. */
+export const CREDENTIALS = {
+  caption: "PCNC accredited · DSWD registered and licensed",
+  pcncAlt: "Accredited by the Philippine Council for NGO Certification",
+  dswdAlt:
+    "Registered and licensed by the Department of Social Welfare and Development",
+};
+
 // Site-wide popups cloned from the WP elementor_library templates (live
 // ids as of 2026-10-14: 1424-prayer-hub, 7281-accreditation,
 // 7730-volunteer-disclaimer, 7737-volunteer-guidelines; 7660 is /givenow's
 // tax-deductible form popup — Phase 4, mailto substitute). Copy is
-// verbatim from the source, including its quirks.
+// verbatim from the source, including its quirks, except the accreditation
+// title and body (see CREDENTIALS).
 //
 // Accreditation (7281) auto-opens 3s after page load, once per browser
 // session, on every WP page — mounted site-wide in routes/_app.tsx.
@@ -776,8 +787,9 @@ export const POPUPS = {
     } satisfies PopupCta,
   },
   accreditation: {
-    title: "We’re officially PCNC and DSWD Accredited!",
-    body: "Our accreditation affirms our commitment to transparency, integrity, and impact. Thank you for partnering with us as we serve communities with excellence.",
+    title:
+      "We’re officially PCNC accredited, and DSWD registered and licensed!",
+    body: "These credentials affirm our commitment to transparency, integrity, and impact. Thank you for partnering with us as we serve communities with excellence.",
     cta: { label: "DONATE", href: "/givenow" } satisfies PopupCta,
   },
 };

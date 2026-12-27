@@ -8,12 +8,14 @@
 // (src-templates/landing-page.html + thanks-page.html and the section data
 // in src/components/sections/*.js; live on the WP staging site at
 // /coffeeforacause). Strings are lifted verbatim from the rendered
-// templates — per BRAND.md, nothing here is invented.
+// templates — per BRAND.md, nothing here is invented. The footer's PCNC/DSWD
+// label and alt text differ from the design: they come from CREDENTIALS.
 //
 // The palette mirrored in CFAC_COLORS lives in app/coffeeforacause/theme.css
 // (see DESIGN.md, "Sub-brand themes"); content_test.ts holds the AA gate.
 
 import { asset } from "../../../utils/assets.ts";
+import { CREDENTIALS } from "../../content.ts";
 import { NAV, type NavLink } from "../../navigation.ts";
 
 /** A labelled link — every CFAC button and nav entry. */
@@ -431,10 +433,10 @@ export const CFAC = {
     donate: { label: "DONATE NOW", href: "#donate" } satisfies CfacCta,
     privacy: { label: "Privacy Policy", href: "/privacy-policy" },
     org: { label: "Favor Care Foundation, Inc", href: "/" },
-    accredited: "Accredited by:",
+    credentials: CREDENTIALS.caption,
     badges: [
-      { src: asset("/images/orgs/PCNC.png"), alt: "PCNC Accredited" },
-      { src: asset("/images/orgs/DSWD.png"), alt: "DSWD Accredited" },
+      { src: asset("/images/orgs/PCNC.png"), alt: CREDENTIALS.pcncAlt },
+      { src: asset("/images/orgs/DSWD.png"), alt: CREDENTIALS.dswdAlt },
     ] satisfies CfacPhoto[],
   },
 

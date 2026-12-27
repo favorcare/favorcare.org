@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { asset } from "../utils/assets.ts";
+import { CREDENTIALS } from "./content.ts";
 
 /**
- * Wraps `children` (the header DONATE pill) with the WP "Accredited by:"
- * hover card — PCNC + DSWD logos under a caption. Pure CSS (group-hover /
+ * Wraps `children` (the header DONATE pill) with the WP hover card —
+ * PCNC + DSWD logos under `CREDENTIALS.caption`. Pure CSS (group-hover /
  * group-focus-within), so it ships no JS; desktop only (`lg`+, WP gates
  * it at > 1024px).
  *
@@ -19,17 +20,17 @@ export function AccreditedTooltip({ children }: { children: ReactNode }) {
       {children}
       <span className="pointer-events-none invisible absolute -bottom-[110px] left-1/2 z-50 hidden w-max -translate-x-1/2 translate-y-2.5 flex-col items-center gap-2.5 rounded-[8px] bg-white px-5 py-3.5 opacity-0 shadow-[0_4px_15px_rgba(0,0,0,0.15)] transition-all duration-300 before:absolute before:-top-2 before:left-1/2 before:-translate-x-1/2 before:border-x-8 before:border-b-8 before:border-x-transparent before:border-b-white before:content-[''] group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none lg:flex">
         <span className="text-xs font-semibold text-on-surface-variant">
-          Accredited by:
+          {CREDENTIALS.caption}
         </span>
         <span className="flex items-center gap-[15px]">
           <img
             src={asset("/images/orgs/pcnc-wp.png")}
-            alt="Philippine Council for NGO Certification"
+            alt={CREDENTIALS.pcncAlt}
             className="h-10 w-auto"
           />
           <img
             src={asset("/images/orgs/dswd-wp.png")}
-            alt="Department of Social Welfare and Development"
+            alt={CREDENTIALS.dswdAlt}
             className="h-10 w-auto"
           />
         </span>
