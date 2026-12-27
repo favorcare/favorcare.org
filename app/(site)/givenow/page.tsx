@@ -8,11 +8,14 @@ import { Button } from "../../../components/Button.tsx";
 import { BankCard } from "../../../components/BankCard.tsx";
 import { TaxDeductibleForm } from "../../../components/TaxDeductibleForm.tsx";
 import { GIVENOW } from "../../../components/content.ts";
+import { pageMetadata } from "../../../components/seo.ts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Give now — Favor Care",
   description: GIVENOW.howToGive.subtitle,
-};
+  path: "/givenow",
+  image: GIVENOW.hero.image,
+});
 
 // Give-now page cloned from the WP page (post 7122, staging = canonical)
 // + its giving templates. Copy verbatim; geometry follows the measured WP

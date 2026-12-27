@@ -10,11 +10,13 @@ import { NewsletterForm } from "../../../components/NewsletterForm.tsx";
 import { PageTitle } from "../../../components/PageTitle.tsx";
 import { cx } from "../../../components/cx.ts";
 import { frame, gutter } from "../../../components/layout/Container.tsx";
+import { pageMetadata } from "../../../components/seo.ts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact us — Favor Care",
   description: CONTACT.love.body,
-};
+  path: "/contact",
+});
 
 // Contact page cloned from the WP page (post 1845, staging = canonical).
 // Copy is verbatim; geometry follows the measured WP layout at
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 // heading); the we'd-love email renders at a 1px font size on WP
 // (effectively invisible but present in text) — kept at 1px; the
 // newsletter block's Mailchimp form shows three labeled fields with a
-// yellow SUBSCRIBE pill (no backend yet — it composes a mailto:). The
+// yellow SUBSCRIBE pill. The
 // newsletter's 41px inputs and white-on-yellow pill are deliberately not
 // cloned (contrast + touch targets) — see NewsletterForm.
 export default function ContactPage() {
@@ -73,8 +75,6 @@ export default function ContactPage() {
               title={CONTACT.newsletter.title}
               fields={CONTACT.newsletter.fields}
               cta={CONTACT.newsletter.cta}
-              recipient={CONTACT.form.recipient}
-              subject={CONTACT.newsletter.subject}
             />
           </div>
         </section>

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Header } from "../../../components/Header.tsx";
 import { Footer } from "../../../components/Footer.tsx";
 import { PRIVACY } from "../../../components/content.ts";
+import { pageMetadata } from "../../../components/seo.ts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy — Favor Care",
   description:
     "How Favor Care collects, uses, and protects your personal information.",
-};
+  path: "/privacy-policy",
+});
 
 // Privacy policy — cloned verbatim from the WP page (staging = canonical):
 // no hero band, just a centered 48px/40px title over white, then a single

@@ -1,4 +1,4 @@
-import MailtoForm from "../islands/MailtoForm.tsx";
+import DeliveryForm from "../islands/DeliveryForm.tsx";
 import { Button } from "./Button.tsx";
 import { FormField } from "./FormField.tsx";
 import { InputField } from "./InputField.tsx";
@@ -11,19 +11,15 @@ export interface NewsletterFormProps {
   fields: NewsletterField[];
   /** Submit label (`CONTACT.newsletter.cta`). */
   cta: string;
-  /** Inbox the signup email goes to, via `MailtoForm`, until a newsletter
-   *  backend lands. */
-  recipient: string;
-  /** Email subject prefix; the submitter's name is appended
-   *  (`CONTACT.newsletter.subject`). */
-  subject: string;
+  /** Storybook specimen: submitting does nothing. */
+  demo?: boolean;
   className?: string;
 }
 
 /**
  * The Carers Newsletter block for a black band: centered title over a
  * 400px column of labeled `InputField`s and a yellow `Button` submit,
- * submitted through `MailtoForm`.
+ * submitted through `DeliveryForm` to Mailchimp.
  *
  * Deliberate WP deviations (accessibility over fidelity): WP's Mailchimp
  * inputs measure 41px and its SUBSCRIBE pill sets white text on Link
@@ -35,8 +31,7 @@ export function NewsletterForm({
   title,
   fields,
   cta,
-  recipient,
-  subject,
+  demo,
   className: extra,
 }: NewsletterFormProps) {
   return (
@@ -44,16 +39,10 @@ export function NewsletterForm({
       <h2 className="text-center text-[28px] font-bold leading-tight text-white md:text-[36px] lg:leading-none">
         {title}
       </h2>
-      <MailtoForm
-        recipient={recipient}
+      <DeliveryForm
+        kind="newsletter"
         trackEvent="newsletter_submit"
-        subject={{
-          prefix: subject,
-          nameFields: fields
-            .filter((f) => f.type === "text")
-            .map((f) => f.name),
-        }}
-        labels={Object.fromEntries(fields.map((f) => [f.name, f.label]))}
+        demo={demo}
         className="mx-auto mt-8 w-full max-w-[400px] space-y-4"
       >
         {fields.map((f) => (
@@ -72,7 +61,7 @@ export function NewsletterForm({
             {cta}
           </Button>
         </div>
-      </MailtoForm>
+      </DeliveryForm>
     </div>
   );
 }

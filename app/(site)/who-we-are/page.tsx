@@ -10,11 +10,14 @@ import { Gallery } from "../../../components/Gallery.tsx";
 import { TeamGrid } from "../../../components/TeamGrid.tsx";
 import { frame, gutter } from "../../../components/layout/Container.tsx";
 import { ABOUT } from "../../../components/content.ts";
+import { pageMetadata } from "../../../components/seo.ts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About us — Favor Care",
   description: ABOUT.hero.body,
-};
+  path: "/who-we-are",
+  image: ABOUT.hero.image,
+});
 
 // Who-we-are page cloned from the WP `about` page (post 1831, staging =
 // canonical). Copy is verbatim; geometry follows the measured WP layout at

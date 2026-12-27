@@ -15,6 +15,7 @@ import { ChoiceGroup } from "../../../components/ChoiceGroup.tsx";
 import { VolunteerSignupForm } from "../../../components/VolunteerSignupForm.tsx";
 import { NewsletterForm } from "../../../components/NewsletterForm.tsx";
 import { ContactForm } from "../../../components/ContactForm.tsx";
+import DeliveryForm from "../../../islands/DeliveryForm.tsx";
 import MailtoForm from "../../../islands/MailtoForm.tsx";
 
 // Page structure
@@ -772,7 +773,7 @@ export default function StorybookPage() {
           <Group
             id="forms"
             title="Forms"
-            intro="FormField wraps InputField / TextareaField in ContactForm, NewsletterForm and TaxDeductibleForm, which all submit through the MailtoForm island (components/mailto.ts composes the email); ChoiceGroup + VolunteerSignupForm build the /signup volunteer application."
+            intro="FormField wraps InputField / TextareaField in ContactForm, NewsletterForm and TaxDeductibleForm. The first two submit through the DeliveryForm island to Server Actions; TaxDeductibleForm uses MailtoForm (components/mailto.ts composes the email). ChoiceGroup + VolunteerSignupForm build the /signup volunteer application."
           >
             <Specimen label="InputField / TextareaField">
               <div className="mx-auto grid max-w-[540px] gap-4">
@@ -867,11 +868,10 @@ export default function StorybookPage() {
                 title={CONTACT.newsletter.title}
                 fields={CONTACT.newsletter.fields}
                 cta={CONTACT.newsletter.cta}
-                recipient={CONTACT.form.recipient}
-                subject={CONTACT.newsletter.subject}
+                demo
               />
             </Specimen>
-            <Specimen label="MailtoForm — the bare submit seam under every form here: labeled fields in, mailto: out (subject = prefix + name inputs; action= stays as the no-JS fallback)">
+            <Specimen label="MailtoForm — the submit seam for the forms that open an email: labeled fields in, mailto: out (subject = prefix + name inputs; action= stays as the no-JS fallback)">
               <MailtoForm
                 recipient={CONTACT.form.recipient}
                 subject={{
@@ -903,13 +903,34 @@ export default function StorybookPage() {
                 </Button>
               </MailtoForm>
             </Specimen>
-            <Specimen label="ContactForm — home variant (MailtoForm: SEND opens an email to the inbox with the typed fields)">
+            <Specimen label="DeliveryForm — the submit seam for the forms the site delivers: Server Action, sent and failed states, hidden bot field (demo: submit does nothing)">
+              <DeliveryForm
+                kind="contact"
+                trackEvent="contact_submit"
+                demo
+                className="flex flex-wrap items-end gap-4"
+              >
+                <FormField label="EMAIL">
+                  <InputField
+                    type="email"
+                    name="email"
+                    placeholder="EMAIL"
+                    ariaLabel="Email"
+                    className="w-full"
+                  />
+                </FormField>
+                <Button type="submit" variant="black" size="form">
+                  SEND
+                </Button>
+              </DeliveryForm>
+            </Specimen>
+            <Specimen label="ContactForm — home variant (DeliveryForm; demo: SEND does nothing)">
               <div className="rounded-card bg-yellow p-6 text-black [&_a]:text-black">
-                <ContactForm newsletter />
+                <ContactForm newsletter demo />
               </div>
             </Specimen>
             <Specimen label="ContactForm — contact-page variant (48px fields, WP labels and the mobile * split, black SEND)">
-              <ContactForm page="contact" />
+              <ContactForm page="contact" demo />
             </Specimen>
             <Specimen label="TaxDeductibleForm — the give-now tax card (59px borderless fields, ghost SUBMIT; emails finance@)">
               <TaxDeductibleForm {...GIVENOW.ph.taxDeductible} />
@@ -928,7 +949,7 @@ export default function StorybookPage() {
           <Group
             id="chrome"
             title="Chrome &amp; islands"
-            intro="Header (with Navbar on desktop and MobileNav below md) and Footer render on this page — inspect them live, and resize below 768px for MobileNav. Popup, Carousel and Slideshow have specimens above; MailtoForm is the submit seam under every form specimen."
+            intro="Header (with Navbar on desktop and MobileNav below md) and Footer render on this page — inspect them live, and resize below 768px for MobileNav. Popup, Carousel and Slideshow have specimens above; DeliveryForm and MailtoForm are the submit seams under the form specimens."
           >
             <p className="text-sm text-on-surface-variant">
               No specimens in this group — the chrome above and the islands in

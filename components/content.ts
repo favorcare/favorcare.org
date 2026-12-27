@@ -449,12 +449,14 @@ export const CONTACT = {
         label: "FIRST NAME",
         placeholder: "First Name*",
         type: "text",
+        required: true,
       },
       {
         name: "last-name",
         label: "LAST NAME",
         placeholder: "Last Name*",
         type: "text",
+        required: true,
       },
       {
         name: "email",
@@ -467,6 +469,22 @@ export const CONTACT = {
     cta: "SUBSCRIBE",
     // Email subject prefix for signups (followed by "— First Last").
     subject: "Carers Newsletter signup",
+  },
+  // What the delivered forms say (components/delivery.ts). A failure also
+  // shows `form.recipient` as a link.
+  delivery: {
+    sending: "Sending…",
+    sent: "Message sent. Thank you for reaching out.",
+    subscribed:
+      "Thank you for signing up. If you're new to the list, check your inbox to confirm.",
+    needName: "Please enter your first and last name.",
+    needEmail: "Please enter a valid email address.",
+    needMessage: "Please enter a message.",
+    contactFailed:
+      "We couldn't send your message from here. Email us and we'll get back to you:",
+    newsletterFailed:
+      "We couldn't sign you up from here. Email us and we'll add you to the Carers Newsletter:",
+    optInFailed: "We couldn't add you to the newsletter. To join, email us at",
   },
   love: {
     // WP uses a straight apostrophe on this page (home uses curly).
@@ -498,6 +516,7 @@ export const CONTACT = {
     cta: string;
     subject: string;
   };
+  delivery: Record<string, string>;
   love: { title: string; body: string; email: string };
   mapQuery: string;
   form: {

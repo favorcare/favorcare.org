@@ -7,6 +7,7 @@ import { listPosts } from "../../../components/posts.ts";
 import { cx } from "../../../components/cx.ts";
 import { frame, gutter } from "../../../components/layout/Container.tsx";
 import { asset } from "../../../utils/assets.ts";
+import { pageMetadata } from "../../../components/seo.ts";
 
 // Post archive — the canonical WP archive lives at /posts (staging's
 // /news-updates is a 404). Cloned from the WP page (post 7721, staging =
@@ -19,10 +20,11 @@ const INTRO =
 
 const HERO_IMAGE = asset("/images/posts/archive-hero.jpg");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Favor Care: News & Updates",
   description: INTRO,
-};
+  path: "/posts",
+});
 
 export default async function PostsPage({
   searchParams,

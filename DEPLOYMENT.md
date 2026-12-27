@@ -75,9 +75,26 @@ For local images instead of the CDN, build with `.env.production` moved aside
 
 ## Secrets
 
-Public identifiers are committed (see above). Real secrets (later `PAYMONGO_*`,
-`RESEND_*`, `MAILCHIMP_*`) go in the Cloudflare dashboard or via `cf` secrets —
-never in git.
+Public identifiers are committed (see above). Real secrets (`RESEND_*`,
+`MAILCHIMP_*`, the Turnstile secret, later `PAYMONGO_*`) go on the Worker as
+**secrets** (Cloudflare dashboard or `cf`), never in git. Add each one as a
+secret, not a plain variable, so a deploy keeps it.
+
+To try them locally, put the values in `.dev.vars` (git-ignored) **and** declare
+each name in `cloudflare.config.ts` for that run, for example
+`RESEND_API_KEY: bindings.secret()` under `env`: the local Worker only receives
+declared secrets. Do not commit the declarations, which make a secret required.
+
+| Name                             | What it does                                                                                  | Without it                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `RESEND_API_KEY`                 | emails contact-form messages to info@favorcare.org                                            | the contact form shows the office address    |
+| `RESEND_FROM`                    | sender of those emails; default `Favor Care website <info@favorcare.org>`                     | the default is used                          |
+| `MAILCHIMP_API_KEY`              | Carers Newsletter signups (the datacenter is read from the key's `-usNN` suffix)              | the newsletter form shows the office address |
+| `MAILCHIMP_AUDIENCE_ID`          | the audience signups join                                                                     | same                                         |
+| `TURNSTILE_SECRET_KEY`           | optional bot check on the contact form; refuses submissions that do not pass                  | no bot check beyond the hidden field         |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | the widget's public key, **build-time** in `.env.production`; set it together with the secret | no widget                                    |
+
+The sender's domain must be verified in Resend before it delivers.
 
 ## Assets (R2)
 

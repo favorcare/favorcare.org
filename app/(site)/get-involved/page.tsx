@@ -10,11 +10,14 @@ import { GET_INVOLVED, POPUPS } from "../../../components/content.ts";
 import { HeroLead, PageTitle } from "../../../components/PageTitle.tsx";
 import { cx } from "../../../components/cx.ts";
 import { frame, gutter } from "../../../components/layout/Container.tsx";
+import { pageMetadata } from "../../../components/seo.ts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Get involved — Favor Care",
   description: GET_INVOLVED.hero.subtitle,
-};
+  path: "/get-involved",
+  image: GET_INVOLVED.hero.image,
+});
 
 // Get-involved page cloned from the WP page (post 1840, staging =
 // canonical). Copy is verbatim; geometry follows the measured WP layout
