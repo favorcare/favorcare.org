@@ -46,7 +46,8 @@ content — not the merge, and not unrelated edits.
 
 ## 4. Implement
 
-- Work on a `feat/…` branch. Never commit to `main`; never merge a PR.
+- Work on a `feat/…` branch. Never commit to `main`; merge only as AGENTS.md
+  allows.
 - Small, conventional commits: `type(scope): summary`, body ending with a
   `Verified: …` line. No AI attribution trailers — the commit-msg hook installed
   by `pnpm setup` enforces this.
@@ -59,4 +60,4 @@ content — not the merge, and not unrelated edits.
 2. `pnpm test` — unit tests.
 3. `pnpm build`, then `pnpm dev` — the affected page renders cleanly, no console
    errors.
-4. Push the branch and open a PR with `gh` for the user to review and merge.
+4. Push the branch and open a PR with `gh`; it merges as AGENTS.md says.
